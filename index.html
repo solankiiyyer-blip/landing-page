@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>51 Spaces | Good Property. Good Deal.</title>
+<meta name="description" content="51 Spaces: residential and commercial rentals, land sales and agricultural properties. Expert real estate guidance for all your property needs.">
+<meta name="theme-color" content="#1D4791">
+<meta property="og:title" content="51 Spaces | Good Property. Good Deal.">
+<meta property="og:description" content="Residential & commercial rentals, land sales and agricultural properties.">
+<meta property="og:image" content="assets/logo-dark.png">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1D4791; --blue-d:#132f63; --blue-dd:#0b1d40;
+  --green:#73C266; --green-d:#4fa543; --green-l:#e9f6e6;
+  --ink:#14213d; --muted:#5b6782; --line:#e5e9f2; --bg:#f6f8fc; --white:#fff;
+  --r:18px; --shadow:0 10px 30px rgba(17,38,84,.10); --shadow-lg:0 24px 60px rgba(17,38,84,.18);
+  --serif:'Fraunces',Georgia,serif; --sans:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:min(1200px,100% - 40px);margin-inline:auto}
+section{scroll-margin-top:80px}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;letter-spacing:-.01em}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green-d)}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--green);border-radius:2px}
+.sec-head{max-width:680px;margin-bottom:44px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head.center .eyebrow::after{content:"";width:28px;height:2px;background:var(--green);border-radius:2px}
+.sec-head h2{font-size:clamp(1.9rem,4.4vw,2.9rem);margin:12px 0 14px;color:var(--blue-dd)}
+.sec-head h2 em{font-style:italic;color:var(--green-d)}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+
+/* image fallback */
+.ph{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-d) 55%,var(--green-d) 130%)}
+img.err{opacity:0!important}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:700;font-size:.98rem;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-green{background:var(--green);color:var(--blue-dd);box-shadow:0 10px 24px rgba(115,194,102,.35)}
+.btn-green:hover{background:#82cf75;transform:translateY(-2px)}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 10px 24px rgba(29,71,145,.3)}
+.btn-blue:hover{background:var(--blue-d);transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.45);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.btn-wa{background:#25D366;color:#fff;box-shadow:0 10px 24px rgba(37,211,102,.35)}
+.btn-wa:hover{background:#1ebe5b;transform:translateY(-2px)}
+
+/* header */
+.topbar{background:var(--blue-dd);color:#cfd9ee;font-size:.82rem}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 0}
+.topbar a{color:#fff;font-weight:600}
+.topbar .tb-l{display:flex;gap:22px;align-items:center}
+.topbar span{display:inline-flex;align-items:center;gap:6px}
+.topbar svg{width:14px;height:14px;color:var(--green)}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid transparent;transition:box-shadow .3s,border-color .3s}
+header.nav.scrolled{box-shadow:0 6px 24px rgba(17,38,84,.08);border-color:var(--line)}
+.nav .container{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo img{height:46px;width:auto}
+.menu{display:flex;gap:30px;align-items:center}
+.menu a{font-weight:600;font-size:.95rem;color:var(--ink);position:relative;padding:6px 0}
+.menu a:not(.btn)::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--green);transition:width .25s}
+.menu a:not(.btn):hover::after{width:100%}
+.menu .btn{padding:11px 20px;color:#fff}
+.burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;align-items:center;justify-content:center;cursor:pointer}
+.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:var(--blue-dd);border-radius:2px;position:relative;transition:.3s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.nav.open .burger span{background:transparent}
+.nav.open .burger span::before{top:0;transform:rotate(45deg)}
+.nav.open .burger span::after{top:0;transform:rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;min-height:min(88vh,820px);display:flex;align-items:center;color:#fff;overflow:hidden;isolation:isolate}
+.hero-slides{position:absolute;inset:0;z-index:-2}
+.hero-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.4s ease,transform 7s ease}
+.hero-slides img.on{opacity:1;transform:scale(1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(11,29,64,.94) 0%,rgba(19,47,99,.80) 45%,rgba(29,71,145,.35) 100%)}
+.hero .container{padding:90px 0 110px}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:.85rem;font-weight:600;backdrop-filter:blur(8px)}
+.hero-badge b{background:var(--green);color:var(--blue-dd);border-radius:999px;padding:3px 10px;font-size:.75rem}
+.hero h1{font-size:clamp(2.4rem,6.6vw,4.6rem);margin:22px 0 18px;max-width:780px;font-weight:600}
+.hero h1 em{color:var(--green);font-style:italic}
+.hero p.lead{font-size:clamp(1.02rem,2.2vw,1.2rem);color:#d6e0f3;max-width:600px;margin-bottom:34px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-dots{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.hero-dots button{width:10px;height:10px;border-radius:999px;border:0;background:rgba(255,255,255,.4);cursor:pointer;transition:.3s}
+.hero-dots button.on{width:30px;background:var(--green)}
+
+/* finder card */
+.finder{position:relative;z-index:5;margin-top:-64px}
+.finder-card{background:#fff;border-radius:24px;box-shadow:var(--shadow-lg);padding:22px;border:1px solid var(--line)}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:16px;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1.5px solid var(--line);background:#fff;padding:10px 16px;border-radius:999px;font-weight:700;font-size:.9rem;color:var(--muted);cursor:pointer;font-family:inherit;transition:.2s}
+.tab.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.finder-row{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;transition:border-color .2s}
+.field:focus-within{border-color:var(--green)}
+.field label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.field input,.field select,.field textarea{border:0;background:transparent;font:inherit;font-weight:600;color:var(--ink);outline:none;width:100%;font-size:16px}
+.finder-row .btn{height:100%;min-height:58px;border-radius:14px}
+
+/* services */
+.services{padding:110px 0 90px}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.svc{position:relative;border-radius:var(--r);overflow:hidden;min-height:420px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:var(--shadow);isolation:isolate;transition:transform .35s,box-shadow .35s}
+.svc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s}
+.svc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,29,64,0) 25%,rgba(11,29,64,.92) 85%)}
+.svc:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.svc:hover img{transform:scale(1.08)}
+.svc .in{padding:26px}
+.svc .ic{width:52px;height:52px;border-radius:14px;background:var(--green);color:var(--blue-dd);display:grid;place-items:center;margin-bottom:16px}
+.svc .ic svg{width:26px;height:26px}
+.svc h3{font-size:1.45rem;margin-bottom:8px}
+.svc p{font-size:.93rem;color:#d6e0f3;margin-bottom:14px}
+.svc .more{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.9rem;color:var(--green)}
+.svc .more svg{width:16px;height:16px;transition:transform .25s}
+.svc:hover .more svg{transform:translateX(4px)}
+
+/* categories */
+.cats{padding:90px 0;background:var(--bg)}
+.cats-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:36px}
+.cats-top .sec-head{margin-bottom:0}
+.scroller-btns{display:flex;gap:10px}
+.scroller-btns button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--blue);transition:.2s}
+.scroller-btns button:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.scroller-btns svg{width:20px;height:20px}
+.scroller{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 66px)/4);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 4px 20px;margin:0 -4px}
+.scroller::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.card .img{position:relative;aspect-ratio:4/3;overflow:hidden}
+.card .img img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.card:hover .img img{transform:scale(1.07)}
+.tag{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.95);color:var(--blue);font-size:.74rem;font-weight:800;padding:6px 12px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase}
+.tag.g{background:var(--green);color:var(--blue-dd)}
+.card .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-family:var(--sans);font-size:1.12rem;font-weight:800;color:var(--blue-dd)}
+.card p{font-size:.9rem;color:var(--muted);flex:1}
+.card .acts{display:flex;gap:10px;margin-top:8px}
+.card .acts a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px;border-radius:12px;font-weight:700;font-size:.86rem;transition:.2s}
+.card .acts a svg{width:17px;height:17px}
+.card .a-wa{background:#e8faf0;color:#128c4a}
+.card .a-wa:hover{background:#25D366;color:#fff}
+.card .a-call{background:#edf2fb;color:var(--blue)}
+.card .a-call:hover{background:var(--blue);color:#fff}
+
+/* why */
+.why{padding:110px 0}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.collage{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 200px;gap:16px}
+.collage .c{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.collage .c img{width:100%;height:100%;object-fit:cover}
+.collage .c1{grid-row:1/3}
+.collage .stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;text-align:center;border:6px solid #fff;box-shadow:var(--shadow-lg)}
+.collage .stamp img{width:62px;margin:0 auto 4px}
+.collage .stamp small{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;display:block}
+.points{display:grid;gap:18px;margin:28px 0 34px}
+.pt{display:flex;gap:16px;padding:18px;border-radius:16px;border:1px solid var(--line);transition:.25s;background:#fff}
+.pt:hover{border-color:var(--green);box-shadow:var(--shadow);transform:translateX(4px)}
+.pt .ic{flex:none;width:48px;height:48px;border-radius:12px;background:var(--green-l);color:var(--green-d);display:grid;place-items:center}
+.pt .ic svg{width:24px;height:24px}
+.pt h4{font-size:1.02rem;color:var(--blue-dd);margin-bottom:2px}
+.pt p{font-size:.92rem;color:var(--muted)}
+
+/* steps */
+.steps{padding:100px 0;background:var(--blue-dd);color:#fff;position:relative;overflow:hidden}
+.steps::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(115,194,102,.22),transparent 70%);top:-200px;right:-120px}
+.steps .sec-head h2{color:#fff}
+.steps .sec-head p{color:#b9c6e2}
+.step-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+.step{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:28px 24px;transition:.3s}
+.step:hover{background:rgba(255,255,255,.09);transform:translateY(-4px)}
+.step .n{font-family:var(--serif);font-size:2.8rem;font-weight:700;color:var(--green);line-height:1;margin-bottom:14px}
+.step h4{font-size:1.1rem;margin-bottom:6px}
+.step p{color:#b9c6e2;font-size:.93rem}
+
+/* gallery */
+.gallery{padding:100px 0}
+.g-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:16px}
+.g-grid figure{position:relative;border-radius:16px;overflow:hidden}
+.g-grid img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.g-grid figure:hover img{transform:scale(1.08)}
+.g-grid figcaption{position:absolute;left:12px;bottom:12px;background:rgba(11,29,64,.75);color:#fff;font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+.g-grid .w2{grid-column:span 2}.g-grid .h2{grid-row:span 2}
+
+/* cta band */
+.band{position:relative;margin:0 auto 100px;border-radius:28px;overflow:hidden;color:#fff;isolation:isolate}
+.band img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(29,71,145,.96),rgba(29,71,145,.72))}
+.band .in{padding:64px 56px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.band h2{font-size:clamp(1.8rem,4vw,2.7rem);max-width:560px}
+.band h2 em{color:var(--green)}
+.band p{color:#d6e0f3;margin-top:10px;max-width:520px}
+.band .acts{display:flex;gap:12px;flex-wrap:wrap}
+
+/* contact */
+.contact{padding:0 0 110px}
+.ct-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:28px}
+.ct-info{background:var(--bg);border-radius:24px;padding:40px;border:1px solid var(--line)}
+.ct-list{display:grid;gap:14px;margin-top:26px}
+.ct-item{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);padding:16px;border-radius:16px;transition:.25s}
+a.ct-item:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:var(--shadow)}
+.ct-item .ic{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:var(--blue);color:#fff}
+.ct-item .ic.wa{background:#25D366}
+.ct-item .ic.g{background:var(--green);color:var(--blue-dd)}
+.ct-item .ic svg{width:24px;height:24px}
+.ct-item small{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.ct-item b{font-size:1.02rem;color:var(--blue-dd)}
+.form{background:#fff;border-radius:24px;padding:40px;box-shadow:var(--shadow-lg);border:1px solid var(--line)}
+.form h3{font-size:1.8rem;color:var(--blue-dd);margin-bottom:6px}
+.form > p{color:var(--muted);margin-bottom:24px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .full{grid-column:1/-1}
+.form textarea{resize:vertical;min-height:90px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);font-weight:700;font-size:.86rem;color:var(--muted);cursor:pointer;transition:.2s}
+.chip input:checked + span{background:var(--green-l);border-color:var(--green);color:var(--green-d)}
+.chip input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px}
+.form .btn{width:100%;margin-top:18px;padding:17px}
+.form .note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:10px}
+
+/* footer */
+footer{background:var(--blue-dd);color:#b9c6e2;padding:70px 0 110px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer .flogo{height:70px;width:auto;margin-bottom:16px}
+footer h5{color:#fff;font-size:.95rem;margin-bottom:16px;letter-spacing:.04em}
+footer ul{list-style:none;display:grid;gap:10px;font-size:.93rem}
+footer ul a:hover{color:var(--green)}
+.f-bot{border-top:1px solid rgba(255,255,255,.1);margin-top:50px;padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.85rem}
+
+/* floating whatsapp */
+.wa-float{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:100;display:flex;align-items:center;gap:10px}
+.wa-float .bubble{background:#fff;color:var(--ink);padding:10px 14px;border-radius:14px 14px 4px 14px;font-size:.85rem;font-weight:700;box-shadow:var(--shadow-lg);opacity:0;transform:translateX(10px);transition:.4s;pointer-events:none;white-space:nowrap}
+.wa-float.hint .bubble{opacity:1;transform:none}
+.wa-btn{position:relative;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 28px rgba(37,211,102,.5);transition:transform .2s}
+.wa-btn:hover{transform:scale(1.08)}
+.wa-btn svg{width:34px;height:34px;color:#fff}
+.wa-btn::before,.wa-btn::after{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;z-index:-1;animation:pulse 2.4s infinite}
+.wa-btn::after{animation-delay:1.2s}
+@keyframes pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.8);opacity:0}}
+.call-float{display:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* responsive */
+@media (max-width:1024px){
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .svc{min-height:360px}
+  .scroller{grid-auto-columns:calc((100% - 22px)/2.3)}
+  .step-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:1fr;gap:50px}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .finder-row{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .topbar .tb-r{display:none}
+  .burger{display:flex}
+  header.nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}
+  .menu{position:fixed;top:0;right:0;height:100dvh;width:min(320px,86vw);background:#fff;flex-direction:column;align-items:stretch;gap:4px;padding:100px 24px 30px;box-shadow:var(--shadow-lg);transform:translateY(-8px);opacity:0;visibility:hidden;transition:transform .35s ease,opacity .3s,visibility .3s;z-index:-1}
+  .menu a{padding:14px 6px;font-size:1.05rem;border-bottom:1px solid var(--line)}
+  .menu a:not(.btn)::after{display:none}
+  .menu .btn{margin-top:16px;border:0;padding:15px}
+  .nav.open .menu{transform:none;opacity:1;visibility:visible}
+  .scrim{position:fixed;inset:0;background:rgba(11,29,64,.45);opacity:0;pointer-events:none;transition:.3s;z-index:40}
+  .nav.open + .scrim{opacity:1;pointer-events:auto}
+  .ct-grid{grid-template-columns:1fr}
+  .g-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}
+}
+@media (max-width:640px){
+  .container{width:calc(100% - 32px)}
+  .topbar{font-size:.75rem}
+  .topbar .tb-l{gap:14px}
+  .topbar .hide-sm{display:none}
+  .nav .container{height:66px}
+  .logo img{height:38px}
+  .hero{min-height:auto}
+  .hero .container{padding:56px 0 110px}
+  .hero-ctas .btn{flex:1 1 100%}
+  .finder{margin-top:-56px}
+  .finder-card{padding:16px;border-radius:20px}
+  .finder-row{grid-template-columns:1fr}
+  .services,.why,.gallery{padding:72px 0}
+  .cats,.steps{padding:72px 0}
+  .sec-head{margin-bottom:30px}
+  .svc-grid{grid-template-columns:1fr;gap:16px}
+  .svc{min-height:300px}
+  .cats-top{flex-direction:column;align-items:flex-start}
+  .scroller-btns{display:none}
+  .scroller{grid-auto-columns:80%;gap:14px}
+  .collage{grid-template-rows:150px 150px;gap:10px}
+  .collage .stamp{width:118px;height:118px}
+  .collage .stamp img{width:46px}
+  .collage .stamp small{font-size:.6rem}
+  .step-grid{grid-template-columns:1fr;gap:14px}
+  .g-grid{grid-auto-rows:140px;gap:10px}
+  .band{border-radius:22px;margin-bottom:72px}
+  .band .in{padding:40px 24px}
+  .band .acts,.band .acts .btn{width:100%}
+  .contact{padding-bottom:72px}
+  .ct-info,.form{padding:26px 20px;border-radius:20px}
+  .form-grid{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr;gap:30px}
+  .wa-float{right:14px}
+  .wa-btn{width:58px;height:58px}
+  .call-float{display:grid;position:fixed;left:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:100;width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;place-items:center;box-shadow:0 10px 24px rgba(29,71,145,.45)}
+  .call-float svg{width:24px;height:24px}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.79.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.6l6.01-1.58a11.33 11.33 0 0 0 5.43 1.38h.01c6.25 0 11.34-5.08 11.34-11.34 0-3.03-1.18-5.88-3.32-8.02"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.58.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.6 21 3 13.4 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-office" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></g></symbol>
+  <symbol id="i-land" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20V9l4-3 4 3v11"/><path d="M13 13h8v7M17 6V3m-2 2h4"/></g></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></g></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6-6-6 6-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></g></symbol>
+  <symbol id="i-deal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></g></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="container">
+    <div class="tb-l">
+      <span><svg><use href="#i-phone"/></svg><a href="tel:+919819653123">+91 98196 53123</a></span>
+      <span class="hide-sm"><svg><use href="#i-clock"/></svg>Mon–Sun · 10 AM – 8 PM</span>
+    </div>
+    <div class="tb-r"><span>Rentals · Land · Agricultural · Commercial</span></div>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="container">
+    <a href="#top" class="logo" aria-label="51 Spaces home"><img src="assets/logo-light-mark.png" alt="51 Spaces" width="600" height="163"></a>
+    <nav class="menu" id="menu">
+      <a href="#services">Services</a>
+      <a href="#properties">Properties</a>
+      <a href="#why">Why Us</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+      <a href="#" class="btn btn-blue js-wa" data-msg="Hi 51 Spaces, I'm looking for a property. Please help."><svg><use href="#i-wa"/></svg>Chat Now</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-slides" id="slides">
+    <img class="on" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1800&q=75" alt="Modern home exterior">
+    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=75" alt="Commercial towers" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=75" alt="Open farmland at sunrise" loading="lazy">
+    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1800&q=75" alt="Bright apartment living room" loading="lazy">
+  </div>
+  <div class="container">
+    <span class="hero-badge rv"><b>51 Spaces</b> Good Property. Good Deal.</span>
+    <h1 class="rv d1">Find the right space.<br>Close the <em>right deal.</em></h1>
+    <p class="lead rv d2">Homes and shops on rent, offices, open plots and farmland. We help you find it, check the papers and close a fair deal, step by step.</p>
+    <div class="hero-ctas rv d3">
+      <a href="#" class="btn btn-wa js-wa" data-msg="Hi 51 Spaces, I'd like to know about available properties."><svg><use href="#i-wa"/></svg>WhatsApp Us</a>
+      <a href="tel:+919819653123" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>Call +91 98196 53123</a>
+    </div>
+  </div>
+  <div class="hero-dots" id="dots"></div>
+</section>
+
+<!-- FINDER -->
+<div class="finder">
+  <div class="container">
+    <form class="finder-card rv" id="finder">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab on" data-v="Residential Rental">🏠 Residential Rent</button>
+        <button type="button" class="tab" data-v="Commercial Rental">🏢 Commercial Rent</button>
+        <button type="button" class="tab" data-v="Land Purchase">📐 Land / Plots</button>
+        <button type="button" class="tab" data-v="Agricultural Property">🌾 Agricultural</button>
+      </div>
+      <div class="finder-row">
+        <div class="field"><label for="f-loc">Preferred location</label><input id="f-loc" placeholder="Area, city or landmark"></div>
+        <div class="field"><label for="f-type">Property type</label>
+          <select id="f-type"></select></div>
+        <div class="field"><label for="f-bud">Budget</label><input id="f-bud" placeholder="e.g. ₹25,000 / month" inputmode="text"></div>
+        <button class="btn btn-green" type="submit"><svg><use href="#i-search"/></svg>Find on WhatsApp</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="sec-head center rv">
+      <span class="eyebrow">What we do</span>
+      <h2>Every kind of property, <em>one trusted desk</em></h2>
+      <p>Residential and commercial rentals, land sales and agricultural property, all handled by one team that knows the local market.</p>
+    </div>
+    <div class="svc-grid">
+      <a href="#" class="svc rv js-wa" data-msg="Hi 51 Spaces, I'm looking for a residential property on rent.">
+        <img class="ph" src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=70" alt="Apartment interior" loading="lazy">
+        <div class="in"><div class="ic"><svg><use href="#i-home"/></svg></div>
+          <h3>Residential Rentals</h3><p>Flats, independent houses and villas for families, couples and working professionals.</p>
+          <span class="more">Enquire <svg><use href="#i-arrow"/></svg></span></div>
+      </a>
+      <a href="#" class="svc rv d1 js-wa" data-msg="Hi 51 Spaces, I'm looking for a commercial space on rent.">
+        <img class="ph" src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=70" alt="Modern office space" loading="lazy">
+        <div class="in"><div class="ic"><svg><use href="#i-office"/></svg></div>
+          <h3>Commercial Rentals</h3><p>Shops, showrooms, offices and godowns in good locations, at fair rents.</p>
+          <span class="more">Enquire <svg><use href="#i-arrow"/></svg></span></div>
+      </a>
+      <a href="#" class="svc rv d2 js-wa" data-msg="Hi 51 Spaces, I'm interested in buying/selling land.">
+        <img class="ph" src="https://images.unsplash.com/photo-1500076656116-558758c991c1?auto=format&fit=crop&w=900&q=70" alt="Open land plot" loading="lazy">
+        <div class="in"><div class="ic"><svg><use href="#i-land"/></svg></div>
+          <h3>Land Sales</h3><p>Residential and commercial plots with clear titles, for building, investing or development.</p>
+          <span class="more">Enquire <svg><use href="#i-arrow"/></svg></span></div>
+      </a>
+      <a href="#" class="svc rv d3 js-wa" data-msg="Hi 51 Spaces, I'm interested in agricultural property.">
+        <img class="ph" src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=900&q=70" alt="Green agricultural fields" loading="lazy">
+        <div class="in"><div class="ic"><svg><use href="#i-leaf"/></svg></div>
+          <h3>Agricultural Property</h3><p>Farmland, orchards and farmhouse land, with help on the land records you need.</p>
+          <span class="more">Enquire <svg><use href="#i-arrow"/></svg></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PROPERTY TYPES -->
+<section class="cats" id="properties">
+  <div class="container">
+    <div class="cats-top">
+      <div class="sec-head rv">
+        <span class="eyebrow">Explore</span>
+        <h2>What are you <em>looking for?</em></h2>
+        <p>Tap a property type and we'll send you current options on WhatsApp.</p>
+      </div>
+      <div class="scroller-btns"><button type="button" id="prev" aria-label="Previous"><svg><use href="#i-left"/></svg></button><button type="button" id="next" aria-label="Next"><svg><use href="#i-arrow"/></svg></button></div>
+    </div>
+    <div class="scroller" id="scroller">
+      <!-- cards built by JS from the CATS list below -->
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="container why-grid">
+    <div class="collage rv">
+      <div class="c c1 ph"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=70" alt="Villa with pool" loading="lazy"></div>
+      <div class="c ph"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=70" alt="House keys handover" loading="lazy"></div>
+      <div class="c ph"><img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=600&q=70" alt="Farm fields" loading="lazy"></div>
+      <div class="stamp"><div><img src="assets/favicon.png" alt="" style="border-radius:8px"><small>Good Property<br>Good Deal</small></div></div>
+    </div>
+    <div>
+      <div class="sec-head rv" style="margin-bottom:0">
+        <span class="eyebrow">Why 51 Spaces</span>
+        <h2>Straight advice. <em>No surprises.</em></h2>
+        <p>Property is a big decision. We keep it simple: honest information, real options and support until you have the keys.</p>
+      </div>
+      <div class="points">
+        <div class="pt rv"><div class="ic"><svg><use href="#i-shield"/></svg></div><div><h4>Checked properties</h4><p>We check ownership and papers before we show you a property.</p></div></div>
+        <div class="pt rv d1"><div class="ic"><svg><use href="#i-map"/></svg></div><div><h4>We know the area</h4><p>Advice on locations, fair rates and what each area is really like.</p></div></div>
+        <div class="pt rv d2"><div class="ic"><svg><use href="#i-doc"/></svg></div><div><h4>Paperwork made easy</h4><p>Rent agreements, sale documents and land records, all handled with care.</p></div></div>
+        <div class="pt rv d3"><div class="ic"><svg><use href="#i-deal"/></svg></div><div><h4>Fair deal for both sides</h4><p>Honest negotiation that works for owners, tenants, buyers and sellers.</p></div></div>
+      </div>
+      <a href="#" class="btn btn-blue rv js-wa" data-msg="Hi 51 Spaces, I'd like to talk to an expert about my property needs."><svg><use href="#i-wa"/></svg>Talk to an Expert</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="steps" id="process">
+  <div class="container">
+    <div class="sec-head center rv">
+      <span class="eyebrow">How it works</span>
+      <h2>From first call to <em style="color:var(--green)">keys in hand</em></h2>
+      <p>Four simple steps for renting, buying or selling.</p>
+    </div>
+    <div class="step-grid">
+      <div class="step rv"><div class="n">01</div><h4>Tell us what you need</h4><p>WhatsApp or call us with your location, budget and type of property.</p></div>
+      <div class="step rv d1"><div class="n">02</div><h4>Get a shortlist</h4><p>We send options that fit, with photos and details, on WhatsApp.</p></div>
+      <div class="step rv d2"><div class="n">03</div><h4>Visit the property</h4><p>We set up visits at a time that suits you and go with you.</p></div>
+      <div class="step rv d3"><div class="n">04</div><h4>Close the deal</h4><p>Negotiation, agreement and paperwork, done properly.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <div class="container">
+    <div class="sec-head center rv">
+      <span class="eyebrow">Spaces we deal in</span>
+      <h2>Homes, shops, plots <em>&amp; farmland</em></h2>
+    </div>
+    <div class="g-grid">
+      <figure class="w2 h2 ph rv"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=70" alt="Modern house" loading="lazy"><figcaption>Independent Homes</figcaption></figure>
+      <figure class="ph rv d1"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=600&q=70" alt="Living room" loading="lazy"><figcaption>Apartments</figcaption></figure>
+      <figure class="ph rv d2"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=70" alt="Retail shop" loading="lazy"><figcaption>Shops</figcaption></figure>
+      <figure class="w2 ph rv"><img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1000&q=70" alt="Green farmland" loading="lazy"><figcaption>Agricultural Land</figcaption></figure>
+      <figure class="ph rv"><img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=600&q=70" alt="Office workspace" loading="lazy"><figcaption>Offices</figcaption></figure>
+      <figure class="ph rv d1"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=70" alt="Warehouse" loading="lazy"><figcaption>Warehouses</figcaption></figure>
+      <figure class="w2 ph rv d2"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1000&q=70" alt="Residential towers" loading="lazy"><figcaption>Residential Societies</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="container">
+  <div class="band rv">
+    <img class="bg" src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=1600&q=70" alt="" loading="lazy">
+    <div class="in">
+      <div>
+        <h2>Own a property? <em>Rent or sell it</em> with us.</h2>
+        <p>List your flat, shop, plot or farmland with 51 Spaces. We bring checked tenants and serious buyers.</p>
+      </div>
+      <div class="acts">
+        <a href="#" class="btn btn-green js-wa" data-msg="Hi 51 Spaces, I want to list my property for rent/sale."><svg><use href="#i-wa"/></svg>List My Property</a>
+        <a href="tel:+919819653123" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>Call Now</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container ct-grid">
+    <div class="ct-info rv">
+      <span class="eyebrow">Get in touch</span>
+      <h2 style="font-size:clamp(1.8rem,4vw,2.5rem);margin:12px 0 10px;color:var(--blue-dd)">Let's find your <em style="color:var(--green-d)">space</em></h2>
+      <p style="color:var(--muted)">Call, WhatsApp or visit our office. We usually reply within minutes during working hours.</p>
+      <div class="ct-list">
+        <a class="ct-item js-wa" href="#" data-msg="Hi 51 Spaces!"><div class="ic wa"><svg><use href="#i-wa"/></svg></div><div><small>WhatsApp</small><b>+91 98196 53123</b></div></a>
+        <a class="ct-item" href="tel:+919819653123"><div class="ic"><svg><use href="#i-phone"/></svg></div><div><small>Call us</small><b>+91 98196 53123</b></div></a>
+        <a class="ct-item" id="addr-link" href="#" target="_blank" rel="noopener"><div class="ic g"><svg><use href="#i-map"/></svg></div><div><small>Office</small><b id="addr-text"></b></div></a>
+        <div class="ct-item"><div class="ic g"><svg><use href="#i-clock"/></svg></div><div><small>Working hours</small><b>Mon – Sun · 10:00 AM – 8:00 PM</b></div></div>
+      </div>
+    </div>
+
+    <form class="form rv d1" id="enquiry">
+      <h3>Send an enquiry</h3>
+      <p>Fill this in and it opens in WhatsApp, ready to send.</p>
+      <div class="form-grid">
+        <div class="field"><label for="e-name">Your name</label><input id="e-name" required placeholder="Full name" autocomplete="name"></div>
+        <div class="field"><label for="e-phone">Phone</label><input id="e-phone" type="tel" placeholder="+91" autocomplete="tel" inputmode="tel"></div>
+        <div class="full">
+          <label style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:block;margin-bottom:8px">I want to</label>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="want" value="Rent a property" checked><span>Rent</span></label>
+            <label class="chip"><input type="radio" name="want" value="Buy a property"><span>Buy</span></label>
+            <label class="chip"><input type="radio" name="want" value="Sell my property"><span>Sell</span></label>
+            <label class="chip"><input type="radio" name="want" value="Rent out my property"><span>Rent out</span></label>
+          </div>
+        </div>
+        <div class="full">
+          <label style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:block;margin-bottom:8px">Category</label>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="cat" value="Residential" checked><span>Residential</span></label>
+            <label class="chip"><input type="radio" name="cat" value="Commercial"><span>Commercial</span></label>
+            <label class="chip"><input type="radio" name="cat" value="Land / Plot"><span>Land / Plot</span></label>
+            <label class="chip"><input type="radio" name="cat" value="Agricultural"><span>Agricultural</span></label>
+          </div>
+        </div>
+        <div class="field full"><label for="e-msg">Details</label><textarea id="e-msg" placeholder="Location, size, budget, when you need it…"></textarea></div>
+      </div>
+      <button class="btn btn-wa" type="submit"><svg><use href="#i-wa"/></svg>Send on WhatsApp</button>
+      <p class="note">Opens WhatsApp with your message ready. Nothing is stored on this site.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <img class="flogo" src="assets/logo-dark.png" alt="51 Spaces: Good Property. Good Deal.">
+        <p style="font-size:.93rem;max-width:340px">Real estate agents for residential and commercial rentals, land sales and agricultural property. Expert help for every property need.</p>
+      </div>
+      <div><h5>Services</h5><ul>
+        <li><a href="#services">Residential Rentals</a></li><li><a href="#services">Commercial Rentals</a></li>
+        <li><a href="#services">Land Sales</a></li><li><a href="#services">Agricultural Property</a></li></ul></div>
+      <div><h5>Quick Links</h5><ul>
+        <li><a href="#properties">Property Types</a></li><li><a href="#why">Why Us</a></li>
+        <li><a href="#process">How It Works</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h5>Contact</h5><ul>
+        <li><a href="tel:+919819653123">+91 98196 53123</a></li>
+        <li><a href="#" class="js-wa" data-msg="Hi 51 Spaces!">WhatsApp Chat</a></li>
+        <li id="f-addr"></li></ul></div>
+    </div>
+    <div class="f-bot"><span>© <span id="yr"></span> 51 Spaces. All rights reserved.</span><span>Good Property. Good Deal.</span></div>
+  </div>
+</footer>
+
+<!-- Permanent floating buttons -->
+<a href="tel:+919819653123" class="call-float" aria-label="Call 51 Spaces"><svg><use href="#i-phone"/></svg></a>
+<div class="wa-float" id="waFloat">
+  <span class="bubble">Need a property? Chat with us 👋</span>
+  <a href="#" class="wa-btn js-wa" data-msg="Hi 51 Spaces, I'm looking for a property." aria-label="Chat on WhatsApp"><svg><use href="#i-wa"/></svg></a>
+</div>
+
+<script>
+/* ====== EDIT HERE ====== */
+const WA_NUMBER = '919819653123';
+const OFFICE_ADDRESS = ''; // ← paste full office address here, e.g. 'Shop 5, XYZ Complex, Station Road, Virar (W), Palghar 401303'
+/* ======================= */
+
+const U = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=700&q=70`;
+const CATS = [
+  {t:'1 / 2 / 3 BHK Flats', tag:'Rent', d:'Ready-to-move flats in good societies, furnished or unfurnished.', img:'photo-1502005229762-cf1b2da7c5d6'},
+  {t:'Independent Houses & Villas', tag:'Rent', d:'Bungalows, row houses and villas with space and privacy.', img:'photo-1564013799919-ab600027ffc6'},
+  {t:'Shops & Showrooms', tag:'Commercial', d:'Road-facing shops and showrooms with good footfall.', img:'photo-1555529669-e69e7aa0ba9a'},
+  {t:'Office Spaces', tag:'Commercial', d:'Small cabins to full floors, bare-shell or furnished.', img:'photo-1497366754035-f200968a6e72'},
+  {t:'Godowns & Warehouses', tag:'Commercial', d:'Storage and industrial sheds with easy truck access.', img:'photo-1553413077-190dd305871c'},
+  {t:'Residential & NA Plots', tag:'Land', g:1, d:'Clear-title plots ready for your dream home or project.', img:'photo-1500382017468-9049fed747ef'},
+  {t:'Farmland & Orchards', tag:'Agricultural', g:1, d:'Fertile farmland, orchards and farmhouse plots.', img:'photo-1464226184884-fa280b87c399'},
+  {t:'Investment Land', tag:'Land', g:1, d:'Land parcels with good growth potential for investors.', img:'photo-1501785888041-af3ef285b470'},
+];
+const waLink = msg => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+
+// cards
+document.getElementById('scroller').innerHTML = CATS.map(c => `
+  <article class="card">
+    <div class="img ph"><img src="${U(c.img)}" alt="${c.t}" loading="lazy"><span class="tag${c.g?' g':''}">${c.tag}</span></div>
+    <div class="body"><h3>${c.t}</h3><p>${c.d}</p>
+      <div class="acts">
+        <a href="#" class="a-wa js-wa" data-msg="Hi 51 Spaces, I'm interested in ${c.t}. Please share available options."><svg><use href="#i-wa"/></svg>WhatsApp</a>
+        <a href="tel:+919819653123" class="a-call"><svg><use href="#i-phone"/></svg>Call</a>
+      </div></div>
+  </article>`).join('');
+
+// all WhatsApp links
+document.querySelectorAll('.js-wa').forEach(a => {
+  a.href = waLink(a.dataset.msg || 'Hi 51 Spaces!');
+  a.target = '_blank'; a.rel = 'noopener';
+});
+
+// image fallback: hide broken images, branded gradient shows behind
+document.querySelectorAll('img').forEach(img => {
+  const fail = () => { img.classList.add('err'); img.parentElement.classList.add('ph'); };
+  if (img.complete && img.naturalWidth === 0 && img.src) fail(); else img.addEventListener('error', fail);
+});
+
+// address
+const addrText = OFFICE_ADDRESS || 'Visit our office: message us for directions';
+document.getElementById('addr-text').textContent = addrText;
+document.getElementById('f-addr').textContent = OFFICE_ADDRESS || '';
+const addrLink = document.getElementById('addr-link');
+addrLink.href = OFFICE_ADDRESS ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(OFFICE_ADDRESS) : waLink('Hi 51 Spaces, please share your office location.');
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// header + menu
+const nav = document.getElementById('nav'), burger = document.getElementById('burger');
+const setMenu = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; };
+burger.onclick = () => setMenu(!nav.classList.contains('open'));
+document.getElementById('scrim').onclick = () => setMenu(false);
+document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), {passive:true});
+
+// hero slider
+const slides = [...document.querySelectorAll('#slides img')], dots = document.getElementById('dots');
+let cur = 0, timer;
+slides.forEach((_, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', 'Slide ' + (i + 1)); b.onclick = () => go(i, true); dots.appendChild(b); });
+function go(i, user) {
+  slides[cur].classList.remove('on'); dots.children[cur].classList.remove('on');
+  cur = (i + slides.length) % slides.length;
+  slides[cur].classList.add('on'); dots.children[cur].classList.add('on');
+  if (user) { clearInterval(timer); timer = setInterval(() => go(cur + 1), 5500); }
+}
+dots.children[0].classList.add('on');
+timer = setInterval(() => go(cur + 1), 5500);
+
+// finder
+const TYPES = {
+  'Residential Rental': ['1 RK / 1 BHK', '2 BHK', '3 BHK+', 'Independent House', 'Villa / Bungalow'],
+  'Commercial Rental': ['Shop', 'Showroom', 'Office', 'Godown / Warehouse', 'Industrial Shed'],
+  'Land Purchase': ['Residential Plot', 'NA Plot', 'Commercial Land', 'Industrial Land', 'Investment Land'],
+  'Agricultural Property': ['Farmland', 'Orchard', 'Farmhouse Plot', 'Irrigated Land']
+};
+const BUD = {'Residential Rental':'e.g. ₹25,000 / month','Commercial Rental':'e.g. ₹60,000 / month','Land Purchase':'e.g. ₹50 Lakh','Agricultural Property':'e.g. ₹1 Cr'};
+let mode = 'Residential Rental';
+const fType = document.getElementById('f-type'), fBud = document.getElementById('f-bud');
+const fillTypes = () => { fType.innerHTML = TYPES[mode].map(t => `<option>${t}</option>`).join(''); fBud.placeholder = BUD[mode]; };
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('on')); t.classList.add('on'); mode = t.dataset.v; fillTypes();
+});
+fillTypes();
+document.getElementById('finder').onsubmit = e => {
+  e.preventDefault();
+  const loc = document.getElementById('f-loc').value.trim(), bud = fBud.value.trim();
+  const msg = `Hi 51 Spaces, I'm looking for:\n• Need: ${mode}\n• Type: ${fType.value}` + (loc ? `\n• Location: ${loc}` : '') + (bud ? `\n• Budget: ${bud}` : '') + `\nPlease share available options.`;
+  open(waLink(msg), '_blank');
+};
+
+// enquiry form
+document.getElementById('enquiry').onsubmit = e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const want = document.querySelector('[name=want]:checked').value, cat = document.querySelector('[name=cat]:checked').value;
+  const msg = `Hi 51 Spaces,\nName: ${v('e-name')}` + (v('e-phone') ? `\nPhone: ${v('e-phone')}` : '') + `\nI want to: ${want}\nCategory: ${cat}` + (v('e-msg') ? `\nDetails: ${v('e-msg')}` : '');
+  open(waLink(msg), '_blank');
+};
+
+// category scroller arrows
+const sc = document.getElementById('scroller');
+const step = () => sc.firstElementChild.getBoundingClientRect().width + 22;
+document.getElementById('prev').onclick = () => sc.scrollBy({left: -step(), behavior: 'smooth'});
+document.getElementById('next').onclick = () => sc.scrollBy({left: step(), behavior: 'smooth'});
+
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold: .12, rootMargin: '0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// WhatsApp hint bubble
+const wf = document.getElementById('waFloat');
+setTimeout(() => wf.classList.add('hint'), 3000);
+setTimeout(() => wf.classList.remove('hint'), 9000);
+</script>
+</body>
+</html>
